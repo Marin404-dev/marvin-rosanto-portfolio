@@ -1,48 +1,28 @@
-import { useState } from 'react';
-import Header from './components/Header.jsx';
-import LoadingIntro from './components/LoadingIntro.jsx';
-import Hero from './components/Hero.jsx';
-import AboutMe from './components/AboutMe.jsx';
-import TechStack from './components/TechStack.jsx';
-import GithubActivity from './components/GithubActivity.jsx';
-import Projects from './components/Projects.jsx';
-import ExtraAndCertifications from './components/ExtraAndCertifications.jsx';
-import Footer from './components/Footer.jsx';
-import Contact from './components/Contact.jsx';
-
-function applyInitialTheme() {
-  if (typeof window === 'undefined') return;
-
-  const storedTheme = window.localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const shouldUseDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
-
-  document.documentElement.classList.toggle('dark', shouldUseDark);
-}
-
-applyInitialTheme();
+import Header from './v3/Header.jsx';
+import Home from './v3/Home.jsx';
+import Work from './v3/Work.jsx';
+import About from './v3/About.jsx';
+import Stack from './v3/Stack.jsx';
+import Github from './v3/Github.jsx';
+import Achievements from './v3/Achievements.jsx';
+import Contact from './v3/Contact.jsx';
+import Footer from './v3/Footer.jsx';
+import './v3/v3.css';
 
 export default function App() {
-  const [introComplete, setIntroComplete] = useState(false);
-
   return (
-    <div className="relative min-h-screen">
-      {!introComplete && <LoadingIntro onComplete={() => setIntroComplete(true)} />}
-      {introComplete && (
-        <>
-          <Header />
-          <main>
-            <Hero />
-            <Projects />
-            <AboutMe />
-            <TechStack />
-            <GithubActivity />
-            <ExtraAndCertifications />
-            <Contact />
-          </main>
-          <Footer />
-        </>
-      )}
+    <div className="v3">
+      <Header />
+      <main>
+        <Home />
+        <Work />
+        <About />
+        <Stack />
+        <Github />
+        <Achievements />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
