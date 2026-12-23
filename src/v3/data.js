@@ -19,6 +19,7 @@ export const WORK = {
 };
 
 // Pictures live in images.js under the project's id.
+// Optional `shortTitle` is used where the full title does not fit: the phone picker and the tech stack panel.
 // Optional `screens` adds a button per picture above the preview, in this order; `openOn` picks the first one shown.
 // Each screen id needs a matching entry in that project's `screens` in images.js.
 export const PROJECTS = [
@@ -33,6 +34,7 @@ export const PROJECTS = [
   {
     id: 'lokalist',
     title: 'Tourism & Local Business Discovery Web Platform',
+    shortTitle: 'Tourism & Local Business',
     type: 'Freelance project',
     description: 'A web-based platform that helps users discover local businesses, attractions, and events through interactive listings, search, filtering, and maps.',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Google Maps API'],
@@ -43,7 +45,7 @@ export const PROJECTS = [
     title: 'Personal Portfolio',
     type: 'Personal project',
     description: 'A responsive portfolio built with React and Tailwind CSS to bring projects, skills, and experience into one focused personal system.',
-    tags: ['React', 'Tailwind CSS', 'Vite', 'Vercel'],
+    tags: ['React', 'JavaScript', 'CSS', 'Tailwind CSS', 'Vite', 'Vercel'],
     links: [{ label: 'GitHub', href: 'https://github.com/Marin404-dev/marvin-rosanto-portfolio', kind: 'github' }],
     openOn: 'v3',
     screens: [
@@ -113,15 +115,20 @@ export function testedWith(project) {
   return project.tags.filter((tag) => TESTING_TOOLS.some((tool) => toolMatchesTag(tool, tag)));
 }
 
-// What the tech stack panel says about a tool. A tool no project lists gets no count, so it never reads as "0 projects".
+// For tools no project lists but a certification backs. The title matches the one in ACHIEVEMENTS.
+const TOOL_CERTIFICATES = { Postman: 'Postman API Fundamentals Student Expert' };
+
+// What the tech stack panel says about a tool. A tool with no project or certificate gets no label, so it never reads as "0 projects".
 export function toolUsage(tool, projects = PROJECTS) {
   const using = projectsUsingTool(tool, projects);
+  const certificate = TOOL_CERTIFICATES[tool];
   const group = TOOL_GROUPS.find((item) => item.tools.includes(tool));
-  return {
-    projects: using,
-    label: using.length ? `Used in ${using.length} of ${projects.length} projects` : null,
-    note: group?.note ?? '',
-  };
+
+  let label = null;
+  if (using.length) label = `Used in ${using.length} of ${projects.length} projects`;
+  else if (certificate) label = `Certified: ${certificate}`;
+
+  return { projects: using, label, note: group?.note ?? '' };
 }
 
 // Same thresholds as the V2 contribution grid.

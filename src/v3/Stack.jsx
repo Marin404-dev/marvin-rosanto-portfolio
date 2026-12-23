@@ -30,8 +30,6 @@ const TOOL_ICONS = {
   Docker: FaDocker,
 };
 
-const SHORT_TITLES = { lokalist: 'Tourism & Local Business' };
-
 export default function Stack() {
   const [tool, setTool] = useState('JavaScript');
   const usage = toolUsage(tool);
@@ -85,7 +83,7 @@ export default function Stack() {
               <li key={project.id} data-lit={lit.has(project.id)}>
                 <img src={PROJECT_IMAGES[project.id].thumb} alt="" loading="lazy" />
                 <span>
-                  {SHORT_TITLES[project.id] ?? project.title}
+                  {project.shortTitle ?? project.title}
                   {lit.has(project.id) && <span className="v3-sr-only"> uses {tool}</span>}
                 </span>
               </li>

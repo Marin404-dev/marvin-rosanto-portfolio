@@ -123,7 +123,8 @@ export default function Work() {
                   )}
                   <img src={PROJECT_IMAGES[item.id].thumb} alt="" loading="lazy" />
                   <span className="v3-tab-text">
-                    <b>{item.title}</b>
+                    <b className={item.shortTitle ? 'v3-wide-only' : undefined}>{item.title}</b>
+                    {item.shortTitle && <b className="v3-phone-only">{item.shortTitle}</b>}
                     <span>{item.type}</span>
                   </span>
                 </button>
@@ -132,7 +133,7 @@ export default function Work() {
           </div>
         </div>
 
-        <div id="v3-project" role="tabpanel" aria-labelledby={`v3-tab-${project.id}`}>
+        <div id="v3-project" className="v3-project" role="tabpanel" aria-labelledby={`v3-tab-${project.id}`}>
           <div className="v3-pin">
             <motion.div className="v3-stage" style={stageStyle}>
               <AnimatePresence initial={false}>

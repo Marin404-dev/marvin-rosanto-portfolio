@@ -20,6 +20,12 @@ describe('projectsUsingTool', () => {
     }
   });
 
+  it('counts this portfolio for the languages it is written in', () => {
+    for (const tool of ['JavaScript', 'CSS']) {
+      expect(titles(projectsUsingTool(tool))).toContain('portfolio');
+    }
+  });
+
   it('ignores letter case and surrounding spaces', () => {
     expect(toolMatchesTag('mysql', ' MySQL ')).toBe(true);
   });
@@ -93,6 +99,13 @@ describe('toolUsage', () => {
     const usage = toolUsage('MySQL');
     expect(usage.label).toBe('Used in 4 of 6 projects');
     expect(titles(usage.projects)).toEqual(['lokalist', 'laundry', 'pma', 'ultrapark']);
+  });
+
+  it('shows the certificate for a tool with no project but a certification', () => {
+    const usage = toolUsage('Postman');
+    expect(usage.label).toBe('Certified: Postman API Fundamentals Student Expert');
+    expect(usage.projects).toEqual([]);
+    expect(ACHIEVEMENTS.certifications.map((item) => item.title)).toContain('Postman API Fundamentals Student Expert');
   });
 
   it('gives no count for a tool no project lists, only its group note', () => {
