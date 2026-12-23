@@ -6,9 +6,13 @@ import kinsenasGlow from '../assets/v3/kinsenas-glow.webp';
 import lokalistDevice from '../assets/v3/lokalist-device.webp';
 import lokalistThumb from '../assets/v3/lokalist-thumb.webp';
 import lokalistGlow from '../assets/v3/lokalist-glow.webp';
-import portfolioDevice from '../assets/v3/portfolio-device.webp';
 import portfolioThumb from '../assets/v3/portfolio-thumb.webp';
-import portfolioGlow from '../assets/v3/portfolio-glow.webp';
+import portfolioV1Device from '../assets/v3/portfolio-v1-device.webp';
+import portfolioV1Glow from '../assets/v3/portfolio-v1-glow.webp';
+import portfolioV2Device from '../assets/v3/portfolio-v2-device.webp';
+import portfolioV2Glow from '../assets/v3/portfolio-v2-glow.webp';
+import portfolioV3Device from '../assets/v3/portfolio-v3-device.webp';
+import portfolioV3Glow from '../assets/v3/portfolio-v3-glow.webp';
 import laundryDevice from '../assets/v3/laundry-device.webp';
 import laundryThumb from '../assets/v3/laundry-thumb.webp';
 import laundryGlow from '../assets/v3/laundry-glow.webp';
@@ -43,10 +47,18 @@ export const COMPETITION_PHOTOS = [
 export const CERTIFICATE_IMAGES = [certOne, certTwo, certThree, certFour];
 
 // Per project: a device mockup for the frame, a screen thumbnail for the list, and a blurred glow for the light around it.
+// A project with several screens keeps a device and glow per screen id instead.
 export const PROJECT_IMAGES = {
   kinsenas: { device: kinsenasDevice, thumb: kinsenasThumb, glow: kinsenasGlow },
   lokalist: { device: lokalistDevice, thumb: lokalistThumb, glow: lokalistGlow },
-  portfolio: { device: portfolioDevice, thumb: portfolioThumb, glow: portfolioGlow },
+  portfolio: {
+    thumb: portfolioThumb,
+    screens: {
+      v1: { device: portfolioV1Device, glow: portfolioV1Glow },
+      v2: { device: portfolioV2Device, glow: portfolioV2Glow },
+      v3: { device: portfolioV3Device, glow: portfolioV3Glow },
+    },
+  },
   laundry: { device: laundryDevice, thumb: laundryThumb, glow: laundryGlow },
   pma: { device: pmaDevice, thumb: pmaThumb, glow: pmaGlow },
   ultrapark: { device: ultraparkDevice, thumb: ultraparkThumb, glow: ultraparkGlow },

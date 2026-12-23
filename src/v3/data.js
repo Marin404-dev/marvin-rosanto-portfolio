@@ -10,7 +10,7 @@ export const SITE = {
 
 export const HERO = {
   headline: ['Web developer', 'with a quality', 'mindset.'],
-  lead: 'I build reliable, user-focused web experiences with a foundation in development and quality assurance. I am currently working as a Computer Programmer at BGHMC in Baguio City.',
+  lead: 'I build reliable, user-focused web experiences with a foundation in development and quality assurance. I am currently working as a Computer Programmer at Baguio General Hospital and Medical Center.',
 };
 
 export const WORK = {
@@ -18,7 +18,9 @@ export const WORK = {
   lead: 'Selected work from freelance, academic, internship, and personal projects.',
 };
 
-// `image` and `glow` are keys into the image map in images.js.
+// Pictures live in images.js under the project's id.
+// Optional `screens` adds a button per picture above the preview, in this order; `openOn` picks the first one shown.
+// Each screen id needs a matching entry in that project's `screens` in images.js.
 export const PROJECTS = [
   {
     id: 'kinsenas',
@@ -26,7 +28,7 @@ export const PROJECTS = [
     type: 'Personal project',
     description: 'A web-based personal finance platform I built to manage my bi-monthly income, track expenses, set budgets, and plan my finances around each payday.',
     tags: ['TypeScript', 'React', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Docker', 'Personal finance', 'Budgeting', 'Payday planning'],
-    links: [{ label: 'GitHub', href: 'https://github.com/your-username/kinsenas', kind: 'github' }],
+    links: [],
   },
   {
     id: 'lokalist',
@@ -34,7 +36,7 @@ export const PROJECTS = [
     type: 'Freelance project',
     description: 'A web-based platform that helps users discover local businesses, attractions, and events through interactive listings, search, filtering, and maps.',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Google Maps API'],
-    links: [{ label: 'Live project', href: 'https://lokalist.infinityfree.me/', kind: 'live' }],
+    links: [],
   },
   {
     id: 'portfolio',
@@ -43,6 +45,12 @@ export const PROJECTS = [
     description: 'A responsive portfolio built with React and Tailwind CSS to bring projects, skills, and experience into one focused personal system.',
     tags: ['React', 'Tailwind CSS', 'Vite', 'Vercel'],
     links: [{ label: 'GitHub', href: 'https://github.com/Marin404-dev/marvin-rosanto-portfolio', kind: 'github' }],
+    openOn: 'v3',
+    screens: [
+      { id: 'v1', label: 'V1', date: 'July 2025', note: 'My first version: one centered introduction with a dark mode switch.' },
+      { id: 'v2', label: 'V2', date: 'September 2026', note: 'Rebuilt to say what I do first, with larger project previews and GitHub activity.' },
+      { id: 'v3', label: 'V3', date: 'December 2026', note: 'Redesigned so projects lead: one large frame, and tools that link to the work they built.' },
+    ],
   },
   {
     id: 'laundry',
@@ -69,6 +77,13 @@ export const PROJECTS = [
     links: [],
   },
 ];
+
+// The screen to show: the one picked, else the project's `openOn`, else its first. Null when a project has a single picture.
+export function currentScreen(project, pickedId = null) {
+  const screens = project.screens ?? [];
+  const find = (id) => screens.find((screen) => screen.id === id);
+  return find(pickedId) ?? find(project.openOn) ?? screens[0] ?? null;
+}
 
 export const TOOL_GROUPS = [
   { title: 'Web development', note: 'Interfaces and frontend systems', tools: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vue', 'Tailwind'] },
@@ -124,10 +139,10 @@ export const ABOUT = {
   title: 'Building with curiosity, testing with care.',
   paragraphs: [
     'I work across web development and quality assurance, combining practical implementation with a close eye for how a product behaves for real people. My projects have included business discovery platforms, service systems, and internal tools.',
-    'I am currently a Computer Programmer at BGHMC in Baguio City. Before that, I completed my IT degree at Saint Louis University and built experience through freelance work, internship projects, competitions, and continued self-study.',
+    'I am currently a Computer Programmer at Baguio General Hospital and Medical Center (BGHMC). Before that, I completed my IT degree at Saint Louis University and built experience through freelance work, internship projects, competitions, and continued self-study.',
   ],
   facts: [
-    { label: 'Current role', title: 'Computer Programmer at BGHMC', note: 'Baguio City, Philippines' },
+    { label: 'Current role', title: 'Computer Programmer', note: 'Baguio General Hospital and Medical Center, Philippines' },
     { label: 'Education', title: 'Saint Louis University', note: 'Information Technology' },
   ],
 };

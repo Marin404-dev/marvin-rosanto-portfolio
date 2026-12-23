@@ -5,7 +5,7 @@ import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { FaCss3Alt, FaDocker, FaGithub, FaHtml5, FaJsSquare, FaNodeJs, FaPhp, FaReact } from 'react-icons/fa';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { SiExpress, SiFigma, SiFirebase, SiGooglemaps, SiMysql, SiPostgresql, SiSelenium, SiTypescript, SiVercel, SiVite } from 'react-icons/si';
-import { PROJECTS, WORK, testedWith } from './data.js';
+import { PROJECTS, WORK, currentScreen, testedWith } from './data.js';
 import { PROJECT_IMAGES } from './images.js';
 
 const TAG_ICONS = {
@@ -34,6 +34,7 @@ const PREV_KEYS = ['ArrowUp', 'ArrowLeft'];
 
 export default function Work() {
   const [index, setIndex] = useState(0);
+  const [pickedScreen, setPickedScreen] = useState(null);
   const tabs = useRef([]);
   const section = useRef(null);
   // The other half of the first moment: the Work frame grows into place as Home shrinks away.
@@ -42,12 +43,15 @@ export default function Work() {
   const appear = useTransform(scrollYProgress, [0, 0.7], [0.25, 1]);
   const stageStyle = { scale: grow, opacity: appear };
   const project = PROJECTS[index];
-  const images = PROJECT_IMAGES[project.id];
+  const screen = currentScreen(project, pickedScreen);
+  const images = screen ? PROJECT_IMAGES[project.id].screens[screen.id] : PROJECT_IMAGES[project.id];
+  const imageKey = screen ? `${project.id}-${screen.id}` : project.id;
   const tested = testedWith(project);
 
   const select = (next, focus = false) => {
     const wrapped = (next + PROJECTS.length) % PROJECTS.length;
     setIndex(wrapped);
+    setPickedScreen(null);
     if (focus) tabs.current[wrapped]?.focus();
   };
 
@@ -73,7 +77,7 @@ export default function Work() {
       <div className="v3-work-glow" aria-hidden="true">
         <AnimatePresence initial={false}>
           <motion.img
-            key={project.id}
+            key={imageKey}
             src={images.glow}
             alt=""
             initial={{ opacity: 0 }}
@@ -132,24 +136,41 @@ export default function Work() {
           <div className="v3-pin">
             <motion.div className="v3-stage" style={stageStyle}>
               <AnimatePresence initial={false}>
-                <motion.img key={`${project.id}-glow`} className="v3-stage-glow" src={images.glow} alt="" {...swap} />
+                <motion.img key={`${imageKey}-glow`} className="v3-stage-glow" src={images.glow} alt="" {...swap} />
               </AnimatePresence>
               <AnimatePresence initial={false}>
                 <motion.img
-                  key={project.id}
+                  key={imageKey}
                   className="v3-stage-device"
                   src={images.device}
-                  alt={`${project.title} project preview`}
+                  alt={`${project.title}${screen ? ` ${screen.label}` : ''} project preview`}
                   {...swap}
                 />
               </AnimatePresence>
             </motion.div>
+            {screen && (
+              <div className="v3-pill-tabs v3-screens" role="group" aria-label={`${project.title} screens`}>
+                {project.screens.map((item) => (
+                  <button key={item.id} type="button" aria-pressed={item.id === screen.id} onClick={() => setPickedScreen(item.id)}>
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <motion.div className="v3-detail" key={project.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
+              {screen?.note && (
+                <p className="v3-screen-note" aria-live="polite">
+                  <b>
+                    {screen.label}, {screen.date}
+                  </b>{' '}
+                  {screen.note}
+                </p>
+              )}
             </div>
             <ul className="v3-tags" aria-label="Built with">
               {project.tags.map((tag) => {

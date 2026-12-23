@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ACHIEVEMENTS, PROJECTS, TOOL_GROUPS, activityLevel, projectsUsingTool, testedWith, toolMatchesTag, toolUsage } from './data.js';
+import { ACHIEVEMENTS, PROJECTS, TOOL_GROUPS, activityLevel, currentScreen, projectsUsingTool, testedWith, toolMatchesTag, toolUsage } from './data.js';
+import { PROJECT_IMAGES } from './images.js';
 
 const titles = (projects) => projects.map((project) => project.id);
 
@@ -45,7 +46,37 @@ describe('testedWith', () => {
   });
 });
 
+describe('currentScreen', () => {
+  const portfolio = PROJECTS.find((project) => project.id === 'portfolio');
+
+  it('opens the portfolio on its newest version', () => {
+    expect(currentScreen(portfolio).id).toBe('v3');
+  });
+
+  it('shows the version that was picked', () => {
+    expect(currentScreen(portfolio, 'v1').id).toBe('v1');
+  });
+
+  it('falls back when the picked screen belongs to another project', () => {
+    expect(currentScreen(portfolio, 'search').id).toBe('v3');
+  });
+
+  it('starts at the first screen when a project names none to open on', () => {
+    expect(currentScreen({ screens: [{ id: 'search' }, { id: 'map' }] }).id).toBe('search');
+  });
+
+  it('is empty for a project with a single picture', () => {
+    expect(currentScreen({ id: 'pma' })).toBeNull();
+  });
+});
+
 describe('content', () => {
+  it('has a picture set for every screen a project lists', () => {
+    for (const project of PROJECTS.filter((item) => item.screens)) {
+      expect(Object.keys(PROJECT_IMAGES[project.id].screens)).toEqual(project.screens.map((screen) => screen.id));
+    }
+  });
+
   it('keeps the six projects in their V2 order with unique ids', () => {
     expect(titles(PROJECTS)).toEqual(['kinsenas', 'lokalist', 'portfolio', 'laundry', 'pma', 'ultrapark']);
   });

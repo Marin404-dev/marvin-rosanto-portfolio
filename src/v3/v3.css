@@ -429,6 +429,10 @@
   color: var(--v3-soft);
 }
 
+.v3-pin {
+  position: relative;
+}
+
 .v3-stage {
   position: relative;
   display: grid;
@@ -631,6 +635,45 @@
     grid-column: auto;
     grid-row: auto;
     align-items: flex-start;
+  }
+}
+
+/* Short phone screens, which includes most phones while the browser's address bar shows: the text needs more of the
+   height, so the buttons share a row and the photo sits higher. That keeps the headline below the face. */
+@media (max-width: 760px) and (max-height: 780px) and (orientation: portrait) {
+  .v3-home .v3-wrap {
+    gap: 20px;
+    padding-bottom: 32px;
+  }
+
+  .v3-home-photo {
+    object-position: 50% 40%;
+  }
+
+  .v3-home-foot {
+    gap: 20px;
+  }
+
+  .v3-home .v3-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .v3-home .v3-btn {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}
+
+/* No room for the arrows beside both labels. */
+@media (max-width: 380px) and (max-height: 780px) and (orientation: portrait) {
+  .v3-home .v3-btn {
+    padding: 0 8px;
+  }
+
+  .v3-home .v3-btn svg {
+    display: none;
   }
 }
 
@@ -1015,7 +1058,8 @@ body::before {
   cursor: pointer;
 }
 
-.v3-pill-tabs [aria-selected='true'] {
+.v3-pill-tabs [aria-selected='true'],
+.v3-pill-tabs [aria-pressed='true'] {
   background: rgb(243 223 172 / 0.12);
   color: var(--v3-warm);
   box-shadow: inset 0 0 0 1px rgb(243 223 172 / 0.35);
@@ -1023,6 +1067,66 @@ body::before {
 
 .v3-ach-panel {
   margin-top: 40px;
+}
+
+/* Work: buttons that switch between a project's screens. They sit in the empty corner above the laptop,
+   and on phones, where that corner is too small, under the picture. */
+.v3-pill-tabs.v3-screens {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  background: rgb(14 16 20 / 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.v3-screens button:hover {
+  color: var(--v3-ink);
+}
+
+.v3-screens [aria-pressed='true']:hover {
+  color: var(--v3-warm);
+}
+
+.v3-detail .v3-screen-note {
+  margin-top: 12px;
+}
+
+.v3-screen-note b {
+  margin-right: 8px;
+  color: var(--v3-warm);
+  font-weight: 500;
+}
+
+/* Just above the two-column breakpoint the frame is at its smallest, so the buttons sit closer to the corner. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .v3-pill-tabs.v3-screens {
+    top: 8px;
+    left: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* A tray tucked under the preview: no gap, so text scrolling behind the pinned picture never shows between them. */
+  .v3-pill-tabs.v3-screens {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: -1;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    margin-top: -16px;
+    padding-top: 22px;
+    border-radius: 0 0 14px 14px;
+    background: var(--v3-panel);
+  }
+
+  /* The picture's shadow would fall on the tray and dim its buttons. */
+  .v3-stage:has(+ .v3-screens) {
+    box-shadow: 0 0 0 1px var(--v3-line);
+  }
 }
 
 .v3-competitions {
