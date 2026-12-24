@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { BriefcaseBusiness, Download, GraduationCap, Mail } from 'lucide-react';
+import { BriefcaseBusiness, FileText, GraduationCap, Mail } from 'lucide-react';
 import { ABOUT, SITE } from './data.js';
 import { aboutPortrait } from './images.js';
 
@@ -56,7 +56,7 @@ export default function About() {
 
           <div className="v3-actions">
             <a href={SITE.resume} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn--primary">
-              <Download size={16} aria-hidden="true" /> Download resume
+              <FileText size={16} aria-hidden="true" /> View resume
             </a>
             <a href="#contact" className="v3-btn">
               <Mail size={16} aria-hidden="true" /> Get in touch

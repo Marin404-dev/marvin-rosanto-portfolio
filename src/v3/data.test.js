@@ -46,6 +46,12 @@ describe('testedWith', () => {
     expect(testedWith(ultrapark)).toEqual(['Selenium']);
   });
 
+  it('shows Selenium for the laundry platform too', () => {
+    const laundry = PROJECTS.find((project) => project.id === 'laundry');
+    expect(testedWith(laundry)).toEqual(['Selenium']);
+    expect(toolUsage('Selenium').label).toBe('Used in 2 of 6 projects');
+  });
+
   it('is empty when a project has no testing tool', () => {
     const lokalist = PROJECTS.find((project) => project.id === 'lokalist');
     expect(testedWith(lokalist)).toEqual([]);

@@ -126,7 +126,7 @@
   height: 30px;
 }
 
-/* Ends on the same right edge as the Download resume button; the margin cancels the last link's side padding. */
+/* Ends on the same right edge as the View resume button; the margin cancels the last link's side padding. */
 .v3-nav {
   display: flex;
   gap: 36px;

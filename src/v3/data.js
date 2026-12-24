@@ -28,7 +28,7 @@ export const PROJECTS = [
     title: 'Kinsenas',
     type: 'Personal project',
     description: 'A web-based personal finance platform I built to manage my bi-monthly income, track expenses, set budgets, and plan my finances around each payday.',
-    tags: ['TypeScript', 'React', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Docker', 'Personal finance', 'Budgeting', 'Payday planning'],
+    tags: ['TypeScript', 'React', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Docker'],
     links: [],
   },
   {
@@ -59,7 +59,7 @@ export const PROJECTS = [
     title: 'Laundry Service Platform',
     type: 'Freelance project',
     description: 'A laundry management and delivery platform for customer orders, delivery tracking, driver management, maps, and loyalty rewards.',
-    tags: ['JavaScript', 'Node.js', 'Express.js', 'MySQL', 'Firebase', 'Figma'],
+    tags: ['JavaScript', 'Node.js', 'Express.js', 'MySQL', 'Firebase', 'Figma', 'Selenium'],
     links: [],
   },
   {

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, Download } from 'lucide-react';
+import { ArrowDownRight, FileText } from 'lucide-react';
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HERO, SITE } from './data.js';
 import { heroPhoto, heroPhotoTall } from './images.js';
@@ -75,8 +75,8 @@ export default function Home() {
               <ArrowDownRight size={16} aria-hidden="true" />
             </a>
             <a href={SITE.resume} target="_blank" rel="noopener noreferrer" className="v3-btn">
-              Download resume
-              <Download size={16} aria-hidden="true" />
+              View resume
+              <FileText size={16} aria-hidden="true" />
             </a>
           </div>
         </motion.div>
